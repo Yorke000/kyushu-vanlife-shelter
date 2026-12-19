@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0d3b66" />
+<meta name="description" content="九州を車中泊で旅する人のための、台風時の駐車場所診断と避難先検索" />
+<title>九州バンライフ 台風避難ナビ</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="台風避難ナビ" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <span class="van" aria-hidden="true">🚐</span>
+    <div class="titles">
+      <h1>九州バンライフ 台風避難ナビ</h1>
+      <div class="subtitle">停める場所の診断と、逃げる先さがし</div>
+    </div>
+    <button class="icon-btn" id="btn-check" aria-label="台風の備えチェックリスト" title="台風の備えチェックリスト">✅</button>
+    <button class="icon-btn" id="btn-about" aria-label="データの出典と注意事項" title="データの出典と注意事項">ⓘ</button>
+  </div>
+  <button id="status" class="status" aria-label="気象・台風の詳細を開く">
+    <span class="st-icon">⛅</span>
+    <span class="st-main">気象情報を取得中…</span>
+    <span class="st-pill" hidden></span>
+  </button>
+</header>
+
+<div class="controls" role="toolbar" aria-label="検索と絞り込み">
+  <button class="btn primary" id="btn-locate">📍 現在地</button>
+  <button class="btn" id="btn-pin" title="地図中央の＋の位置を診断">📌 ＋の位置を診断</button>
+  <select class="sel" id="hz-select" aria-label="災害の種類で絞り込み">
+    <option value="">災害: すべて</option>
+    <option value="flood">洪水に対応</option>
+    <option value="land">土砂災害に対応</option>
+    <option value="tide">高潮に対応</option>
+    <option value="inland">内水氾濫に対応</option>
+  </select>
+  <button class="btn toggle" id="btn-vehicle" aria-pressed="false">🚐 車向き</button>
+  <button class="btn toggle" id="btn-fav" aria-pressed="false">★ 保存済み</button>
+  <select class="sel" id="pref-select" aria-label="県で絞り込み">
+    <option value="">全県</option>
+    <option value="40">福岡県</option>
+    <option value="41">佐賀県</option>
+    <option value="42">長崎県</option>
+    <option value="43">熊本県</option>
+    <option value="44">大分県</option>
+    <option value="45">宮崎県</option>
+    <option value="46">鹿児島県</option>
+  </select>
+  <button class="btn" id="btn-layers">🗺 重ねる</button>
+</div>
+
+<main id="main" class="sheet-half">
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div id="map-legend" class="map-legend" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <section class="sheet" id="sheet" aria-label="結果">
+    <button class="grip" id="grip" aria-label="パネルの大きさを切り替え"><span class="bar"></span></button>
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab on" data-tab="list" aria-selected="true">避難先 <b id="count">–</b></button>
+      <button role="tab" class="tab" data-tab="spot" aria-selected="false">この場所の診断</button>
+      <button role="tab" class="tab" data-tab="wx" aria-selected="false">気象・台風</button>
+    </nav>
+    <div class="panel" id="panel-list" role="tabpanel">
+      <div id="detail"></div>
+      <div class="list-head" id="list-head"></div>
+      <div id="list"><div class="empty">避難場所データを読み込み中…</div></div>
+    </div>
+    <div class="panel" id="panel-spot" role="tabpanel" hidden></div>
+    <div class="panel" id="panel-wx" role="tabpanel" hidden></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn dark" id="modal-close" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
